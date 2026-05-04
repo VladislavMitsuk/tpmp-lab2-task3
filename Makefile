@@ -10,19 +10,18 @@ TEST_TARGET = bin/test.exe
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	if not exist bin mkdir bin
+	mkdir -p bin
 	$(CC) $(OBJ) -o $(TARGET)
 
 obj/%.o: src/%.c
-	if not exist obj mkdir obj
+	mkdir -p obj
 	$(CC) $(CFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
 
 $(TEST_TARGET):
-	if not exist bin mkdir bin
+	mkdir -p bin
 	$(CC) $(CFLAGS) src/test.c src/service.c src/io.c -o $(TEST_TARGET)
 
 clean:
-	if exist obj rmdir /s /q obj
-	if exist bin rmdir /s /q bin
+	rm -rf obj bin
