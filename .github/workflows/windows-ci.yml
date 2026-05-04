@@ -22,14 +22,41 @@ jobs:
       - name: Check GCC
         run: gcc --version
 
+      # 🔨 СБОРКА
       - name: Build project
         run: mingw32-make
 
-      - name: Run main program
-        run: .\bin\app.exe
+      # ✅ ПРОВЕРКА: файл создан
+      - name: Check executable exists
+        run: |
+          if (!(Test-Path "bin/app.exe")) {
+            Write-Error "Executable not found!"
+            exit 1
+          }
 
+      # ▶️ ПРОГОН ПРОГРАММЫ (опционально)
+      - name: Run program
+        run: ./bin/app.exe
+
+      # 🧪 СБОРКА ТЕСТОВ
       - name: Build tests
         run: mingw32-make test
 
+      # ✅ ПРОВЕРКА тестового exe
+      - name: Check test executable exists
+        run: |
+          if (!(Test-Path "bin/test.exe")) {
+            Write-Error "Test executable not found!"
+            exit 1
+          }
+
+      # 🧪 ЗАПУСК ТЕСТОВ (ключевой шаг)
       - name: Run tests
-        run: .\bin\test.exe
+        run: ./bin/test.exe
+
+      # 📦 СОХРАНИТЬ АРТЕФАКТ
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: bin/app.exe
