@@ -1,0 +1,35 @@
+name: Windows C Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW
+        run: choco install mingw -y
+
+      - name: Add MinGW to PATH
+        run: echo "C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin" >> $env:GITHUB_PATH
+
+      - name: Check GCC
+        run: gcc --version
+
+      - name: Build project
+        run: mingw32-make
+
+      - name: Run main program
+        run: .\bin\app.exe
+
+      - name: Build tests
+        run: mingw32-make test
+
+      - name: Run tests
+        run: .\bin\test.exe
